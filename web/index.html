@@ -1,15 +1,150 @@
 <!DOCTYPE html>
 <!--
 Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
 -->
 <html>
     <head>
-        <title>TODO supply a title</title>
+        <title>Web App DELL</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <link href="https://fonts.googleapis.com/css2?family=Roboto" rel="stylesheet">
+        <style>
+            body {
+              font-family: 'Roboto', sans-serif;
+              background-color: #0076CE;
+              margin: 0;
+              padding: 0;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              height: 100vh;
+            }
+
+            .container {
+              background-color: #fff;
+              padding: 30px 40px;
+              border-radius: 8px;
+              box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+              width: 100%;
+              max-width: 400px;
+            }
+
+            h2 {
+              margin-bottom: 20px;
+              color: #035afc;
+              font-size: 24px;
+              text-align: center;
+            }
+
+            label {
+              display: block;
+              margin-bottom: 6px;
+              font-weight: 500;
+              color: #333;
+            }
+
+            input[type="text"], input[type="email"],
+            input[type="number"] {
+              width: 100%;
+              padding: 10px;
+              margin-bottom: 20px;
+              border: 1px solid #dcdfe3;
+              border-radius: 4px;
+              font-size: 14px;
+              transition: border-color 0.3s;
+            }
+
+            input:focus {
+              border-color: #1a73e8;
+              outline: none;
+            }
+
+            .buttons {
+              display: flex;
+              justify-content: space-between;
+            }
+
+            button {
+              padding: 10px 20px;
+              font-size: 24px;
+              border: none;
+              border-radius: 4px;
+              cursor: pointer;
+              transition: background-color 0.5s;
+            }
+
+            .submit-btn {
+              background-color: #1a73e8;
+              color: white;
+              font-size: 24px;
+            }
+
+            .submit-btn:hover {
+              background-color: #155ab6;
+            }
+
+            .reset-btn {
+              background-color: #e0e0e0;
+              color: #333;
+              font-size: 24px;
+            }
+
+            .reset-btn:hover {
+              background-color: #c2c2c2;
+            }
+
+            input[type="submit"] {
+                background-color: #4CAF50; /* Cor de fundo */
+                color: white;              /* Cor do texto */
+                padding: 10px 20px;         /* Espaçamento interno */
+                border: none;               /* Remove borda padrão */
+                border-radius: 5px;         /* Bordas arredondadas */
+                cursor: pointer;            /* Cursor de mãozinha */
+                font-size: 16px;            /* Tamanho da fonte */
+                transition: background-color 0.3s ease; /* Animação suave */
+            }
+
+                /* Efeito ao passar o mouse */
+            input[type="submit"]:hover {
+                background-color: #45a049;
+            }
+
+            /* Efeito ao clicar */
+            input[type="submit"]:active {
+                background-color: #3e8e41;
+            }
+            input[type="reset"]:hover {
+                background-color: #0a2173;
+            }
+
+            /* Efeito ao clicar */
+            input[type="reset"]:active {
+                background-color: #3e8e41;
+            }
+
+            input[type="reset"] {
+                background-color: #1a73e8; /* Cor de fundo */
+                color: white;              /* Cor do texto */
+                padding: 10px 20px;         /* Espaçamento interno */
+                border: none;               /* Remove borda padrão */
+                border-radius: 5px;         /* Bordas arredondadas */
+                cursor: pointer;            /* Cursor de mãozinha */
+                font-size: 16px;            /* Tamanho da fonte */
+                transition: background-color 0.3s ease; /* Animação suave */
+            }
+
+        </style>
+        
     </head>
     <body>
-        <div>TODO write content</div>
+        <div class="container">
+            <img src="image/logo.png" alt=""/>
+            <br>
+            <h2>Controle de Produtos (Menu Principal)</h2>
+            <p> <a href="cadastrar_usuario/index.html"> 1. Cadastrar Usuarios </a> </p>
+        </div>
     </body>
+    
 </html>
