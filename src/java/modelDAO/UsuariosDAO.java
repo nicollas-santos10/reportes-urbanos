@@ -4,10 +4,8 @@
  */
 package modelDAO;
 
-/**
- *
- * @author Edmundo
- */
+// @author Juan Fernando, Murilo Victorino e Nicollas Santos
+
 import config.ConectaBanco;
 import java.sql.Connection;
 import java.sql.Date;
@@ -16,13 +14,11 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.sql.Types;
 import model.Usuarios;
-// + cadastrar( Produtos ): boolean
+
 public class UsuariosDAO {
-    //Atributos
     
     //Métodos
     public boolean cadastrar( Usuarios p_user) throws ClassNotFoundException{
-        // insert into produtos (nome, valor, qtd) values('Cabo de energia', 10.75, 5);
         Connection conexao = null;
         
         try{

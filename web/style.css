@@ -1,0 +1,24 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 28 de nov. de 2026, 18:06:53
+    Author     : Juan Fernando, Murilo Victorino e Nicollas Santos
+*/
+
+Body {
+    font-size: 20px;
+}
+
+h3 {
+    font-size: 25px;
+}
+
+h2 {
+    font-size: 31.25px;
+}
+
+a {
+    color: #fff;
+}

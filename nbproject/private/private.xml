@@ -3,8 +3,10 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/Edmundo/Desktop/reportes-urbanos/web/index.html</file>
-            <file>file:/C:/Users/Edmundo/Desktop/reportes-urbanos/web/cadastro_usuario/index.html</file>
+            <file>file:/C:/Projetos/reportes-urbanos/src/java/model/Usuarios.java</file>
+            <file>file:/C:/Projetos/reportes-urbanos/src/java/modelDAO/UsuariosDAO.java</file>
+            <file>file:/C:/Projetos/reportes-urbanos/src/java/model/Reclamacao.java</file>
+            <file>file:/C:/Projetos/reportes-urbanos/src/java/modelDAO/ReclamacaoDAO.java</file>
         </group>
     </open-files>
 </project-private>
