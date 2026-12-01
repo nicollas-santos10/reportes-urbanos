@@ -16,47 +16,51 @@ import java.sql.Types;
 import model.Usuarios;
 
 public class UsuariosDAO {
-    
+
     //Métodos
-    public boolean cadastrar( Usuarios p_user) throws ClassNotFoundException{
+    public boolean cadastrar(Usuarios p_user) throws ClassNotFoundException {
         Connection conexao = null;
-        
-        try{
-            conexao = ConectaBanco.conectar();// abrir a conexão
-            String sql = """ 
-                         INSERT INTO usuarios (nome, idade, cpf, email, data_nascimento, numero_telefone, cidade, estado, status, data_cadastro
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """;
+
+        try {
+            conexao = ConectaBanco.conectar(); // abrir a conexão
+            if (conexao == null) {
+                System.out.println("Erro - Conexão com o banco de dados não estabelecida.");
+                return false;
+            }
+
+            String sql = """
+                         INSERT INTO usuario (nome, email, telefone, data_nascimento, cpf, data_cadastro, status, cidade, estado, funcionario_id)
+                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                         """;
             PreparedStatement pstm = conexao.prepareStatement(sql);
-            
+
             pstm.setString(1, p_user.getNome());
-            pstm.setInt(2, p_user.getIdade());
-            pstm.setString(3, p_user.getCpf());
-            pstm.setString(4, p_user.getEmail());
+            pstm.setString(2, p_user.getEmail());
+            pstm.setString(3, p_user.getTelefone());
             if (p_user.getDataNascimento() != null) {
-                pstm.setDate(5, Date.valueOf(p_user.getDataNascimento()));
+                pstm.setDate(4, Date.valueOf(p_user.getDataNascimento()));
             } else {
-                pstm.setNull(5, Types.DATE);
+                pstm.setNull(4, Types.DATE);
             }
-            pstm.setString(6, p_user.getNumeroTelefone());
-            pstm.setString(7, p_user.getCidade());
-            pstm.setString(8, p_user.getEstado());
-            pstm.setString(9, p_user.getStatus());
+            pstm.setString(5, p_user.getCpf());
             if (p_user.getDataCadastro() != null) {
-                pstm.setTimestamp(10, Timestamp.valueOf(p_user.getDataCadastro()));
+                pstm.setTimestamp(6, Timestamp.valueOf(p_user.getDataCadastro().atStartOfDay()));
             } else {
-                pstm.setNull(10, Types.TIMESTAMP);
+                pstm.setTimestamp(6, new Timestamp(System.currentTimeMillis()));
             }
-            
-            pstm.executeUpdate();  //Insert, Update, Delete
+            pstm.setString(7, p_user.getStatus());
+            pstm.setString(8, p_user.getCidade());
+            pstm.setString(9, p_user.getEstado());
+            pstm.setInt(10, p_user.getFuncionarioId());
+
+            pstm.executeUpdate(); // Insert, Update, Delete
             pstm.close();
-            
+            conexao.close();
+
             return true;
-        }
-        catch(SQLException ex){
+        } catch (SQLException ex) {
             System.out.println("Erro - SQL: " + ex);
-            
             return false;
-        }        
+        }
     }
 }

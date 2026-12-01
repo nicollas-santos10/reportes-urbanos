@@ -20,59 +20,59 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit thi
             <form method="post" action="cad_user.jsp" class="d-flex flex-column gap-8">
                 
                 <div>
-                    <label for="sizesInputLarge" class="form-label">Nome</label>
-                    <input class="form-control form-control-lg" type="text" id="sizesInputLarge" name="nome">
-                  </div>    
-                
-                <div>
-                    <label for="sizesInputLarge" class="form-label">Idade</label>
-                    <input class="form-control form-control-lg" type="number" name="idade" step=".25" id="sizesInputLarge">
-                  </div> 
-                
-                 <div>
-                    <label for="sizesInputLarge" class="form-label">CPF</label>
-                    <input class="form-control form-control-lg" type="number" name="cpf" id="sizesInputLarge">
-                  </div> 
-                
-                 <div>
-                    <label for="sizesInputLarge" class="form-label">E-mail</label>
-                    <input class="form-control form-control-lg" type="email" name="Email" id="sizesInputLarge">
-                  </div> 
-                
-                <div>
-                    <label for="sizesInputLarge" class="form-label">Data de nascimento</label>
-                    <input class="form-control form-control-lg" type="date" name="data" id="sizesInputLarge">
-                  </div>
-                
-                <div>
-                    <label for="sizesInputLarge" class="form-label">Número de telefone</label>
-                    <input class="form-control form-control-lg" type="number" name="numTel" id="sizesInputLarge">
-                  </div>
+                    <label for="inputNome" class="form-label">Nome</label>
+                    <input class="form-control form-control-lg" type="text" id="inputNome" name="nome" required>
+                </div>
 
                 <div>
-                    <label for="sizesInputLarge" class="form-label">Cidade </label>
-                    <input class="form-control form-control-lg" type="text" name="cidade" id="sizesInputLarge">
-                  </div>
-                
+                    <label for="inputEmail" class="form-label">E-mail</label>
+                    <input class="form-control form-control-lg" type="email" name="email" id="inputEmail" required>
+                </div>
+
                 <div>
-                    <label for="sizesInputLarge" class="form-label">Estado </label>
-                    <input class="form-control form-control-lg" type="text" name="estado" id="sizesInputLarge">
-                  </div>
-                
+                    <label for="inputTelefone" class="form-label">Número de telefone</label>
+                    <input class="form-control form-control-lg" type="text" name="telefone" id="inputTelefone" required>
+                </div>
+
                 <div>
-                    <label for="sizesSelectLarge" class="form-label">Status</label>
-                    <select class="form-control form-control-lg" id="sizesSelectLarge">
-                      <option selected disabled>Selecione uma opção</option>
-                      <option value="ATIVO">Ativo</option>
-                      <option value="INATIVO">Inativo</option>
-                      <option value="PENDENTE">Pendente</option>
+                    <label for="inputDataNascimento" class="form-label">Data de nascimento</label>
+                    <input class="form-control form-control-lg" type="date" name="dataNascimento" id="inputDataNascimento">
+                </div>
+
+                <div>
+                    <label for="inputCpf" class="form-label">CPF (apenas números)</label>
+                    <input class="form-control form-control-lg" type="text" name="cpf" id="inputCpf" maxlength="11" pattern="[0-9]{11}" required>
+                </div>
+
+                <div>
+                    <label for="selectStatus" class="form-label">Status</label>
+                    <select class="form-control form-control-lg" id="selectStatus" name="status" required>
+                        <option value="" selected disabled>Selecione uma opção</option>
+                        <option value="ATIVO">Ativo</option>
+                        <option value="INATIVO">Inativo</option>
+                        <option value="PENDENTE">Pendente</option>
                     </select>
                 </div>
 
                 <div>
-                    <label for="sizesInputLarge" class="form-label">Data do cadastro</label>
-                    <input class="form-control form-control-lg" type="date" name="dataCadastro" id="sizesInputLarge">
-                  </div>
+                    <label for="inputDataCadastro" class="form-label">Data do cadastro</label>
+                    <input class="form-control form-control-lg" type="date" name="dataCadastro" id="inputDataCadastro">
+                </div>
+
+                <div>
+                    <label for="inputCidade" class="form-label">Cidade</label>
+                    <input class="form-control form-control-lg" type="text" name="cidade" id="inputCidade" required>
+                </div>
+
+                <div>
+                    <label for="inputEstado" class="form-label">Estado</label>
+                    <input class="form-control form-control-lg" type="text" name="estado" id="inputEstado" required>
+                </div>
+
+                <div>
+                    <label for="inputFuncionarioId" class="form-label">ID do Funcionário</label>
+                    <input class="form-control form-control-lg" type="number" name="funcionarioId" id="inputFuncionarioId" min="1" required>
+                </div>
                 
                 <div> 
                     <button type="submit" class="theme-primary btn-solid btn-styled w-10">

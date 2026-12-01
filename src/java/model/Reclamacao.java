@@ -18,21 +18,35 @@ public class Reclamacao {
     private LocalDateTime data;
     private String prioridade;
     private String status;
-    private Usuarios usuario_id;
-    
-    public Reclamacao (int id, String protocolo, String categoria, String descricao, String local, String bairro, LocalDateTime data, String prioridade, String status, Usuarios usuario_id) {
-        
-     this.id = id;
-     this.protocolo = protocolo;
-     this.categoria = categoria;
-     this.descricao = descricao;
-     this.local = local;
-     this.bairro = bairro;
-     this.data = data;
-     this.prioridade = prioridade;
-     this.status = status;
-     this.usuario_id = usuario_id;
-    };
+    private String usuario_cpf;
+
+    public Reclamacao() {
+    }
+
+    public Reclamacao(String protocolo, String categoria, String descricao, String local, String bairro, LocalDateTime data, String prioridade, String status, String usuario_cpf) {
+        this.protocolo = protocolo;
+        this.categoria = categoria;
+        this.descricao = descricao;
+        this.local = local;
+        this.bairro = bairro;
+        this.data = data;
+        this.prioridade = prioridade;
+        this.status = status;
+        this.usuario_cpf = usuario_cpf;
+    }
+
+    public Reclamacao(int id, String protocolo, String categoria, String descricao, String local, String bairro, LocalDateTime data, String prioridade, String status, String usuario_cpf) {
+        this.id = id;
+        this.protocolo = protocolo;
+        this.categoria = categoria;
+        this.descricao = descricao;
+        this.local = local;
+        this.bairro = bairro;
+        this.data = data;
+        this.prioridade = prioridade;
+        this.status = status;
+        this.usuario_cpf = usuario_cpf;
+    }
 
     /**
      * @return the id
@@ -160,19 +174,12 @@ public class Reclamacao {
         this.status = status;
     }
 
-    /**
-     * @return the usuario_id
-     */
-    public Usuarios getUsuario_id() {
-        return usuario_id;
-        
+    public String getUsuario_cpf() {
+        return usuario_cpf;
     }
 
-    /**
-     * @param usuario_id the usuario_id to set
-     */
-    public void setUsuario_id(Usuarios usuario_id) {
-        this.usuario_id = usuario_id;
+    public void setUsuario_cpf(String usuario_cpf) {
+        this.usuario_cpf = usuario_cpf;
     }
     
     

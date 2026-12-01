@@ -4,48 +4,75 @@
     Author     : alunocmc
 --%>
 
-<%@page import="model.Produtos"%>
-<%@page import="model.DAO.ProdutosDAO"%>
+<%@page import="model.Usuarios"%>
+<%@page import="java.time.LocalDate"%>
+<%@page import="java.sql.Timestamp"%>
+<%@page import="modelDAO.UsuariosDAO"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+
 <!DOCTYPE html>
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Web App DELL</title>
-        
-        <link href="https://fonts.googleapis.com/css2?family=Roboto" rel="stylesheet">
-        <link href="../styles/geral.css" rel="stylesheet" type="text/css"/>         
-        
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Reportes Urbanos - Cadastro de Usuário</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+        <link href="../style.css" rel="stylesheet" type="text/css"/>
     </head>
-    <body>
-        <div class="container">
-            <h2>Controle de Produtos (CRTL)</h2>
-            <%
-                request.setCharacterEncoding("UTF-8"); //Encoding "UTF-8"
+    <body class="vh-100 w-100 d-flex flex-column justify-content-center p-8">
+        <main class="container w-50 d-flex flex-column align-items-center">
+            <div class="card w-100 p-4 shadow-sm">
+                <h2 class="headline fs-lg lh-sm mb-4 text-center">Cadastro de Usuário</h2>
+                <%
+                    request.setCharacterEncoding("UTF-8"); //Encoding "UTF-8"
 
-                // Instância obj. / Entrada
-                Produtos prod = new Produtos(
-                        0, 
-                        request.getParameter("prod"), 
-                        Float.parseFloat( request.getParameter("vr") ), 
-                        Integer.parseInt( request.getParameter("qtd")) );      
+                    String dataNascParam = request.getParameter("dataNascimento");
+                    LocalDate dataNascimento = (dataNascParam != null && !dataNascParam.isBlank())
+                            ? LocalDate.parse(dataNascParam)
+                            : null;
 
-                //SALVAR - GRAVAR
-                ProdutosDAO prodDAO = new ProdutosDAO();
+                    String dataCadParam = request.getParameter("dataCadastro");
+                    LocalDate dataCadastro = (dataCadParam != null && !dataCadParam.isBlank())
+                            ? LocalDate.parse(dataCadParam)
+                            : null;
 
-                if (prodDAO.cadastrar(prod) == true){
-                    out.println("<br> <b>Produto inserido com sucesso!!!</b> ");
-                }else{
-                    out.println("<br> <b>Produto NÃO cadastrado!</b> ");
-                }
+                    String cpfParam = request.getParameter("cpf");
+                    String cpf = (cpfParam != null) ? cpfParam.replaceAll("\\D", "") : "";
 
-                // Saída / Processamento
-                out.println("<br> <b>Identificador.....:</b> " + prod.getCod());
-                out.println("<br> <b>Nome do Produto...:</b> " + prod.getNome());
-                out.println("<br> <b>Valor do Produto..:</b> " + prod.getValor());
-                out.println("<br> <b>Quantidade........:</b> " + prod.getQtd());
-                out.println("<br><br> <b>Valor Total.......:</b> " + (prod.getValor() * prod.getQtd()) );           
-            %>
-        </div>
+                    // Instância obj. / Entrada
+                    Usuarios user = new Usuarios(
+                            request.getParameter("nome"),
+                            request.getParameter("email"),
+                            request.getParameter("telefone"),
+                            dataNascimento,
+                            cpf,
+                            dataCadastro,
+                            request.getParameter("status"),
+                            request.getParameter("cidade"),
+                            request.getParameter("estado"),
+                            Integer.parseInt(request.getParameter("funcionarioId")));
+
+                    //SALVAR - GRAVAR
+                    UsuariosDAO userDAO = new UsuariosDAO();
+                    boolean cadastrado = userDAO.cadastrar(user);
+                %>
+
+                <% if (cadastrado) { %>
+                    <div class="alert alert-success text-center" role="alert">
+                        <strong>Usuário inserido com sucesso!</strong>
+                    </div>
+                <% } else { %>
+                    <div class="alert alert-danger text-center" role="alert">
+                        <strong>Usuário NÃO cadastrado!</strong> Verifique os dados ou a conexão com o banco.
+                    </div>
+                <% } %>
+
+                <div class="d-flex justify-content-center gap-4 mt-4">
+                    <a href="index.html" class="theme-primary btn-solid btn-styled text-decoration-none">Novo Cadastro</a>
+                    <a href="../index.html" class="theme-danger btn-solid btn-styled text-decoration-none">Voltar ao Início</a>
+                </div>
+            </div>
+        </main>
+        <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     </body>
 </html>

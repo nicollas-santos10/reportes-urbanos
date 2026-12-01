@@ -20,56 +20,54 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit thi
             <form method="post" action="cad_reporte.jsp" class="d-flex flex-column gap-8">
                 
                 <div class="form-field">
-                    <label for="exampleFormControlTextarea1" class="form-label">Descrição</label>
-                    <textarea class="form-control" id="exampleFormControlTextarea1" name="descricao" >
-                    </textarea>
+                    <label for="inputDescricao" class="form-label">Descrição</label>
+                    <textarea class="form-control" id="inputDescricao" name="descricao" required></textarea>
                 </div>
-                   
-                
+
                 <div>
-                    <label for="sizesInputLarge" class="form-label">Categoria</label>
-                    <input class="form-control form-control-lg" type="number" name="categoria"  id="sizesInputLarge">
-                  </div> 
-                
-                 <div>
-                    <label for="sizesInputLarge" class="form-label">Local</label>
-                    <input class="form-control form-control-lg" type="text" name="local" id="sizesInputLarge">
-                  </div> 
-                
-                 <div>
-                    <label for="sizesInputLarge" class="form-label">Bairro</label>
-                    <input class="form-control form-control-lg" type="text" name="bairro" id="sizesInputLarge">
-                  </div> 
-                
+                    <label for="inputCategoria" class="form-label">Categoria</label>
+                    <input class="form-control form-control-lg" type="text" name="categoria" id="inputCategoria" required>
+                </div>
+
                 <div>
-                    <label for="sizesInputLarge" class="form-label">Data do problema</label>
-                    <input class="form-control form-control-lg" type="date" name="dataProblema" id="sizesInputLarge">
-                  </div>
-                
+                    <label for="inputLocal" class="form-label">Local</label>
+                    <input class="form-control form-control-lg" type="text" name="local" id="inputLocal" required>
+                </div>
+
                 <div>
-                    <label for="sizesSelectLarge" class="form-label">Prioridade</label>
-                    <select class="form-control form-control-lg" id="sizesSelectLarge" name='prioridade'>
-                      <option selected disabled>Selecione a prioridade</option>
-                      <option value="n1">Nível 1</option>
-                      <option value="n2">Nível 2</option>
-                      <option value="n3">Nível 3</option>
+                    <label for="inputBairro" class="form-label">Bairro</label>
+                    <input class="form-control form-control-lg" type="text" name="bairro" id="inputBairro" required>
+                </div>
+
+                <div>
+                    <label for="inputDataProblema" class="form-label">Data do problema</label>
+                    <input class="form-control form-control-lg" type="date" name="dataProblema" id="inputDataProblema" required>
+                </div>
+
+                <div>
+                    <label for="selectPrioridade" class="form-label">Prioridade</label>
+                    <select class="form-control form-control-lg" id="selectPrioridade" name="prioridade" required>
+                        <option value="" selected disabled>Selecione a prioridade</option>
+                        <option value="n1">Nível 1</option>
+                        <option value="n2">Nível 2</option>
+                        <option value="n3">Nível 3</option>
                     </select>
                 </div>
 
                 <div>
-                    <label for="sizesSelectLarge" class="form-label">Status</label>
-                    <select class="form-control form-control-lg" id="sizesSelectLarge">
-                      <option selected disabled>Selecione uma opção</option>
-                      <option value="ATIVO">Ativo</option>
-                      <option value="INATIVO">Inativo</option>
-                      <option value="PENDENTE">Pendente</option>
+                    <label for="selectStatus" class="form-label">Status</label>
+                    <select class="form-control form-control-lg" id="selectStatus" name="status" required>
+                        <option value="" selected disabled>Selecione uma opção</option>
+                        <option value="ATIVO">Ativo</option>
+                        <option value="INATIVO">Inativo</option>
+                        <option value="PENDENTE">Pendente</option>
                     </select>
                 </div>
-                
+
                 <div>
-                    <label for="sizesInputLarge" class="form-label">Solicitante</label>
-                    <input class="form-control form-control-lg" type="number" name="solicitante" id="sizesInputLarge" placeholder="Informe o CPF">
-                  </div> 
+                    <label for="inputSolicitante" class="form-label">CPF do Solicitante (apenas números)</label>
+                    <input class="form-control form-control-lg" type="text" name="solicitante" id="inputSolicitante" maxlength="11" pattern="[0-9]{11}" placeholder="Informe o CPF (11 dígitos)" required>
+                </div> 
                 
                 <div> 
                     <button type="submit" class="theme-primary btn-solid btn-styled w-10">

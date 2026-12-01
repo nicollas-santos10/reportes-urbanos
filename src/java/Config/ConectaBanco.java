@@ -14,8 +14,8 @@ public class ConectaBanco {
         Connection conn = null;
         
         try {
-            Class.forName("com.mysql.jdbc.Driver");
-            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/reportes","root","");
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/reporte","root","40028922");
         } catch (Exception ex) {
             System.out.println("Erro - SQL: " + ex);
         }        

@@ -14,56 +14,60 @@ import java.time.LocalDateTime;
 public class Usuarios {
 
     private String nome;
-    private int idade;
-    private String cpf;
     private String email;
+    private String telefone;
     private LocalDate dataNascimento;
-    private String numeroTelefone;
+    private String cpf;
+    private LocalDate dataCadastro;
+    private String status;
     private String cidade;
     private String estado;
-    private String status; // ou String, se preferir
-    private LocalDateTime dataCadastro;
+    private int funcionarioId;
 
     public Usuarios() {
     }
 
-    public Usuarios(String nome, int idade, String cpf, String email, LocalDate dataNascimento, String numeroTelefone, String cidade, String estado, String status, LocalDateTime dataCadastro) {
+    public Usuarios(String nome, String email, String telefone, LocalDate dataNascimento, String cpf, LocalDate dataCadastro, String status, String cidade, String estado, int funcionarioId) {
         this.nome = nome;
-        this.idade = idade;
-        this.cpf = cpf;
         this.email = email;
+        this.telefone = telefone;
         this.dataNascimento = dataNascimento;
-        this.numeroTelefone = numeroTelefone;
+        this.cpf = cpf;
+        this.dataCadastro = dataCadastro;
+        this.status = status;
         this.cidade = cidade;
         this.estado = estado;
-        this.status = status;
-        this.dataCadastro = dataCadastro;
+        this.funcionarioId = funcionarioId;
     }
 
     //Getters
-    
+
     public String getNome() {
         return nome;
-    }
-
-    public int getIdade() {
-        return idade;
-    }
-
-    public String getCpf() {
-        return cpf;
     }
 
     public String getEmail() {
         return email;
     }
 
+    public String getTelefone() {
+        return telefone;
+    }
+
     public LocalDate getDataNascimento() {
         return dataNascimento;
     }
 
-    public String getNumeroTelefone() {
-        return numeroTelefone;
+    public String getCpf() {
+        return cpf;
+    }
+
+    public LocalDate getDataCadastro() {
+        return dataCadastro;
+    }
+
+    public String getStatus() {
+        return status;
     }
 
     public String getCidade() {
@@ -74,38 +78,38 @@ public class Usuarios {
         return estado;
     }
 
-    public String getStatus() {
-        return status;
+    public int getFuncionarioId() {
+        return funcionarioId;
     }
 
-    public LocalDateTime getDataCadastro() {
-        return dataCadastro;
-    }
-    
     //Setters
 
     public void setNome(String nome) {
         this.nome = nome;
     }
 
-    public void setIdade(int idade) {
-        this.idade = idade;
-    }
-
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
-    }
-
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public void setTelefone(String telefone) {
+        this.telefone = telefone;
     }
 
     public void setDataNascimento(LocalDate dataNascimento) {
         this.dataNascimento = dataNascimento;
     }
 
-    public void setNumeroTelefone(String numeroTelefone) {
-        this.numeroTelefone = numeroTelefone;
+    public void setCpf(String cpf) {
+        this.cpf = cpf;
+    }
+
+    public void setDataCadastro(LocalDate dataCadastro) {
+        this.dataCadastro = dataCadastro;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public void setCidade(String cidade) {
@@ -116,11 +120,7 @@ public class Usuarios {
         this.estado = estado;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    public void setDataCadastro(LocalDateTime dataCadastro) {
-        this.dataCadastro = dataCadastro;
+    public void setFuncionarioId(int funcionarioId) {
+        this.funcionarioId = funcionarioId;
     }
 }
