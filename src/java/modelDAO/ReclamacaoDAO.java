@@ -59,4 +59,31 @@ public class ReclamacaoDAO {
             return false;
         }
     }
+    
+       public boolean excluir( int r_id) throws ClassNotFoundException{        
+        Connection conexao = null;
+        
+        try{
+            conexao = ConectaBanco.conectar();// abrir a conexão
+            String sql = "DELETE from reclamacao WHERE id = ?";
+            
+            PreparedStatement pstm = conexao.prepareStatement(sql);
+            pstm.setInt(1, r_id);
+            int resp = pstm.executeUpdate();  //Insert, Update, Delete
+            pstm.close();
+            
+            if (resp == 1){           
+                return true;
+            }else{
+                return false;                               
+            }           
+            
+        }
+        catch(SQLException ex){
+            System.out.println("Erro - SQL: " + ex);
+            
+            return false;
+        }        
+    }
+       
 }
