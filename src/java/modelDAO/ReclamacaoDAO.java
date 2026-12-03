@@ -12,8 +12,10 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Timestamp;
-import java.sql.Types;
 import model.Reclamacao;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ReclamacaoDAO {
     
@@ -60,7 +62,7 @@ public class ReclamacaoDAO {
         }
     }
     
-       public boolean excluir( int r_id) throws ClassNotFoundException{        
+    public boolean excluir( int r_id) throws ClassNotFoundException{        
         Connection conexao = null;
         
         try{
@@ -86,4 +88,199 @@ public class ReclamacaoDAO {
         }        
     }
        
+    public Reclamacao consultarCpf(String cpf) throws ClassNotFoundException{
+     
+        Connection conexao = null;
+        
+        try{
+            conexao = ConectaBanco.conectar(); // abrir a conexão
+            String sql = "SELECT * FROM reclamacao WHERE usuario_cpf = ?";
+            
+            PreparedStatement pstm = conexao.prepareStatement(sql);
+            pstm.setString(1, cpf);            
+            ResultSet rs = pstm.executeQuery();
+            
+            Reclamacao rec = new Reclamacao();
+            if (rs.next()){
+               rec.setId(rs.getInt("id"));
+            rec.setProtocolo(rs.getString("protocolo"));
+            rec.setCategoria(rs.getString("categoria"));
+            rec.setDescricao(rs.getString("descricao"));
+            rec.setLocal(rs.getString("local"));
+            rec.setBairro(rs.getString("bairro"));
+
+            Timestamp ts = rs.getTimestamp("data");
+            if (ts != null) {
+                rec.setData(ts.toLocalDateTime());
+            }
+
+            rec.setPrioridade(rs.getString("prioridade"));
+            rec.setStatus(rs.getString("status"));
+            rec.setUsuario_cpf(rs.getString("usuario_cpf"));
+            }
+            
+            pstm.close();            
+            return rec;
+        }
+        catch(SQLException ex){
+            System.out.println("Erro - SQL: " + ex);            
+            return null;
+        }         
+    }
+    public Reclamacao consultarProt(String protocolo) throws ClassNotFoundException{
+     
+        Connection conexao = null;
+        
+        try{
+            conexao = ConectaBanco.conectar(); // abrir a conexão
+            String sql = "SELECT * FROM reclamacao WHERE protocolo = ?";
+            
+            PreparedStatement pstm = conexao.prepareStatement(sql);
+            pstm.setString(1, protocolo);            
+            ResultSet rs = pstm.executeQuery();
+            
+            Reclamacao rec = new Reclamacao();
+            if (rs.next()){
+               rec.setId(rs.getInt("id"));
+            rec.setProtocolo(rs.getString("protocolo"));
+            rec.setCategoria(rs.getString("categoria"));
+            rec.setDescricao(rs.getString("descricao"));
+            rec.setLocal(rs.getString("local"));
+            rec.setBairro(rs.getString("bairro"));
+
+            Timestamp ts = rs.getTimestamp("data");
+            if (ts != null) {
+                rec.setData(ts.toLocalDateTime());
+            }
+
+            rec.setPrioridade(rs.getString("prioridade"));
+            rec.setStatus(rs.getString("status"));
+            rec.setUsuario_cpf(rs.getString("usuario_cpf"));
+            }
+            
+            pstm.close();            
+            return rec;
+        }
+        catch(SQLException ex){
+            System.out.println("Erro - SQL: " + ex);            
+            return null;
+        }         
+    }
+    public Reclamacao consultarBairro(String bairro) throws ClassNotFoundException{
+     
+        Connection conexao = null;
+        
+        try{
+            conexao = ConectaBanco.conectar(); // abrir a conexão
+            String sql = "SELECT * FROM reclamacao WHERE bairro = ?";
+            
+            PreparedStatement pstm = conexao.prepareStatement(sql);
+            pstm.setString(1, bairro);            
+            ResultSet rs = pstm.executeQuery();
+            
+            Reclamacao rec = new Reclamacao();
+            if (rs.next()){
+               rec.setId(rs.getInt("id"));
+            rec.setProtocolo(rs.getString("protocolo"));
+            rec.setCategoria(rs.getString("categoria"));
+            rec.setDescricao(rs.getString("descricao"));
+            rec.setLocal(rs.getString("local"));
+            rec.setBairro(rs.getString("bairro"));
+
+            Timestamp ts = rs.getTimestamp("data");
+            if (ts != null) {
+                rec.setData(ts.toLocalDateTime());
+            }
+
+            rec.setPrioridade(rs.getString("prioridade"));
+            rec.setStatus(rs.getString("status"));
+            rec.setUsuario_cpf(rs.getString("usuario_cpf"));
+            }
+            
+            pstm.close();            
+            return rec;
+        }
+        catch(SQLException ex){
+            System.out.println("Erro - SQL: " + ex);            
+            return null;
+        }         
+    }
+     public Reclamacao consultarCat(String categoria) throws ClassNotFoundException{
+     
+        Connection conexao = null;
+        
+        try{
+            conexao = ConectaBanco.conectar(); // abrir a conexão
+            String sql = "SELECT * FROM reclamacao WHERE categoria = ?";
+            
+            PreparedStatement pstm = conexao.prepareStatement(sql);
+            pstm.setString(1, categoria);            
+            ResultSet rs = pstm.executeQuery();
+            
+            Reclamacao rec = new Reclamacao();
+            if (rs.next()){
+               rec.setId(rs.getInt("id"));
+            rec.setProtocolo(rs.getString("protocolo"));
+            rec.setCategoria(rs.getString("categoria"));
+            rec.setDescricao(rs.getString("descricao"));
+            rec.setLocal(rs.getString("local"));
+            rec.setBairro(rs.getString("bairro"));
+
+            Timestamp ts = rs.getTimestamp("data");
+            if (ts != null) {
+                rec.setData(ts.toLocalDateTime());
+            }
+
+            rec.setPrioridade(rs.getString("prioridade"));
+            rec.setStatus(rs.getString("status"));
+            rec.setUsuario_cpf(rs.getString("usuario_cpf"));
+            }
+            
+            pstm.close();            
+            return rec;
+        }
+        catch(SQLException ex){
+            System.out.println("Erro - SQL: " + ex);            
+            return null;
+        }         
+    }
+    public List<Reclamacao> consultarGeral() throws ClassNotFoundException {
+    Connection conexao = null;
+    List<Reclamacao> lista = new ArrayList<>(); //criação de uma lista para todas as reclamacoes
+
+    try {
+        conexao = ConectaBanco.conectar(); // abrir a conexão
+        String sql = "SELECT * FROM reclamacao";
+
+        PreparedStatement pstm = conexao.prepareStatement(sql);
+        ResultSet rs = pstm.executeQuery();
+
+        while (rs.next()) {
+            Reclamacao rec = new Reclamacao();
+            rec.setId(rs.getInt("id"));
+            rec.setProtocolo(rs.getString("protocolo"));
+            rec.setCategoria(rs.getString("categoria"));
+            rec.setDescricao(rs.getString("descricao"));
+            rec.setLocal(rs.getString("local"));
+            rec.setBairro(rs.getString("bairro"));
+
+            Timestamp ts = rs.getTimestamp("data");
+            if (ts != null) {
+                rec.setData(ts.toLocalDateTime());
+            }
+
+            rec.setPrioridade(rs.getString("prioridade"));
+            rec.setStatus(rs.getString("status"));
+            rec.setUsuario_cpf(rs.getString("usuario_cpf"));
+
+            lista.add(rec); //parte responsavel por adicionar cada reclamação no loop while
+        }
+
+        pstm.close();
+        return lista;
+    } catch (SQLException ex) {
+        System.out.println("Erro - SQL: " + ex);
+        return null;
+    }
+}
 }
