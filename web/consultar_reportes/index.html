@@ -15,27 +15,62 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit thi
         <p class='fs-xs mb-10'> Clique no botão à esquerda do campo para realizar a busca. </p>
         <form method="post" action="consulta_reporte.jsp" class="d-flex flex-column gap-8"> 
         <div class="input-group">
-            <button class="btn-outline theme-secondary input-group-btn" type="submit" id="button-addon">Consultar por Categoria</button>
-            <input type="text" class="form-control" placeholder="" aria-label="Example text with button addon" aria-describedby="button-addon" name="consultaCategoria">
+            <button class="btn-outline theme-secondary input-group-btn" type="submit" name="acao" value="categoria" id="btn-categoria">Consultar por Categoria</button>
+            <select class="form-control" aria-label="Consultar por Categoria" aria-describedby="btn-categoria" name="consultaCategoria">
+                <option value="" selected disabled>Selecione uma categoria</option>
+                <option value="Iluminação Pública">Iluminação Pública</option>
+                <option value="Buraco na Via">Buraco na Via</option>
+                <option value="Vandalismo">Vandalismo</option>
+                <option value="Lixo / Entulho">Lixo / Entulho</option>
+                <option value="Sinalização">Sinalização</option>
+                <option value="Alagamento / Drenagem">Alagamento / Drenagem</option>
+                <option value="Outros">Outros</option>
+            </select>
         </div>
             
             <div class="input-group">
-            <button class="btn-outline theme-secondary input-group-btn" type="submit" id="button-addon">Consultar por Bairro</button>
-            <input type="text" class="form-control" placeholder="" aria-label="Example text with button addon" aria-describedby="button-addon" name="consultaBairro">
+            <button class="btn-outline theme-secondary input-group-btn" type="submit" name="acao" value="bairro" id="btn-bairro">Consultar por Bairro</button>
+            <select class="form-control" aria-label="Consultar por Bairro" aria-describedby="btn-bairro" name="consultaBairro">
+                <option value="" selected disabled>Selecione um bairro</option>
+                <option value="Água Vermelha">Água Vermelha</option>
+                <option value="Calmon Viana">Calmon Viana</option>
+                <option value="Centro">Centro</option>
+                <option value="Cidade Kemel">Cidade Kemel</option>
+                <option value="Jardim América">Jardim América</option>
+                <option value="Jardim Débora">Jardim Débora</option>
+                <option value="Jardim Estela">Jardim Estela</option>
+                <option value="Jardim Medina">Jardim Medina</option>
+                <option value="Jardim Nova Poá">Jardim Nova Poá</option>
+                <option value="Jardim Obelisco">Jardim Obelisco</option>
+                <option value="Jardim Perracini">Jardim Perracini</option>
+                <option value="Jardim Santa Helena">Jardim Santa Helena</option>
+                <option value="Jardim São José">Jardim São José</option>
+                <option value="Jardim Violeta">Jardim Violeta</option>
+                <option value="Vila Açoreana">Vila Açoreana</option>
+                <option value="Vila Amélia">Vila Amélia</option>
+                <option value="Vila Arquimedes">Vila Arquimedes</option>
+                <option value="Vila Bandeirantes">Vila Bandeirantes</option>
+                <option value="Vila Jaú">Vila Jaú</option>
+                <option value="Vila Júlia">Vila Júlia</option>
+                <option value="Vila Pereta">Vila Pereta</option>
+                <option value="Vila Real">Vila Real</option>
+                <option value="Vila Ruth">Vila Ruth</option>
+                <option value="Vila Santa Maria">Vila Santa Maria</option>
+                <option value="Vila Varela">Vila Varela</option>
+            </select>
         </div>
             
             <div class="input-group">
-            <button class="btn-outline theme-secondary input-group-btn" type="submit" id="button-addon">Consultar por CPF</button>
-            <input type="text" class="form-control" placeholder="" aria-label="Example text with button addon" aria-describedby="button-addon" name="consultaUsuario">
+            <button class="btn-outline theme-secondary input-group-btn" type="submit" name="acao" value="cpf" id="btn-cpf">Consultar por CPF</button>
+            <input type="text" class="form-control" placeholder="Informe o CPF (apenas números)" aria-label="Consultar por CPF" aria-describedby="btn-cpf" name="consultaUsuario">
         </div>
             
             <div class="input-group">
-            <button class="btn-outline theme-secondary input-group-btn" type="submit" id="button-addon">Consultar por Protocolo</button>
-            <input type="text" class="form-control" placeholder="" aria-label="Example text with button addon" aria-describedby="button-addon" name='consultaProtocolo'>
+            <button class="btn-outline theme-secondary input-group-btn" type="submit" name="acao" value="protocolo" id="btn-protocolo">Consultar por Protocolo</button>
+            <input type="text" class="form-control" placeholder="Informe o protocolo" aria-label="Consultar por Protocolo" aria-describedby="btn-protocolo" name="consultaProtocolo">
         </div>
             <div class="input-group">
-            <button class="btn-outline theme-secondary input-group-btn" type="submit" id="button-addon">Consulta Geral</button>
-            <input type="text" class="form-control" placeholder="" aria-label="Example text with button addon" aria-describedby="button-addon" name='consultaProtocolo'>
+            <button class="btn-outline theme-secondary input-group-btn" type="submit" name="acao" value="geral" id="btn-geral">Consulta Geral</button>
         </div>
         
         </form>

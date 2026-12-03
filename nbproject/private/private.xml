@@ -4,8 +4,13 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/C:/Projetos/reportes-urbanos/web/consultar_reportes/index.html</file>
-            <file>file:/C:/Projetos/reportes-urbanos/web/cadastrar_usuario/index.html</file>
             <file>file:/C:/Projetos/reportes-urbanos/web/cadastrar_reclamacao/index.html</file>
+            <file>file:/C:/Projetos/reportes-urbanos/src/java/modelDAO/ReclamacaoDAO.java</file>
+            <file>file:/C:/Projetos/reportes-urbanos/src/java/model/Reclamacao.java</file>
+            <file>file:/C:/Projetos/reportes-urbanos/src/java/config/ConectaBanco.java</file>
+            <file>file:/C:/Projetos/reportes-urbanos/src/java/modelDAO/UsuariosDAO.java</file>
+            <file>file:/C:/Projetos/reportes-urbanos/web/cadastrar_usuario/cad_user.jsp</file>
+            <file>file:/C:/Projetos/reportes-urbanos/web/cadastrar_reclamacao/cad_reporte.jsp</file>
         </group>
     </open-files>
 </project-private>
