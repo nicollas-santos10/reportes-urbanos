@@ -7,7 +7,7 @@ import java.sql.*;
 
 /**
  *
- * @author alunocmc
+ * @author Juan Fernando, Murilo Victorino e Nicollas Santos
  */
 public class ConectaBanco {
     public static Connection conectar() throws ClassNotFoundException{

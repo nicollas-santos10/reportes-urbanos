@@ -1,7 +1,7 @@
 <%-- 
     Document   : ReportesUrbanos
     Created on : 28 de Novembro. de 2026, 10:00:50
-    Author     : Juan, Fernando, Murilo Victorino e Nicollas Santos
+    Author     : Juan Fernando, Murilo Victorino e Nicollas Santos
 --%>
 
 <%@page import="model.Usuarios"%>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html>
+    <head>
+        <title>Reportes Urbanos - Alterar Reporte</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+        <link rel="stylesheet" href="../style.css">
+    </head>
+    <body class='p-8'>
+        <main class="container w-50">
+            <h1 class="headline fs-lg lh-sm mb-4">Alteração de Reporte</h1>
+            <form method="post" action="recla_alt.jsp" class="d-flex flex-column gap-4">
+                <div>
+                    <label for="inputProtocolo" class="form-label">Protocolo</label>
+                    <input type="text" name="protocolo" id="inputProtocolo" class="form-control form-control-lg" placeholder="Ex: REP-123..." required>
+                </div>
+
+                <div class="d-flex gap-4">
+                    <button type="submit" class="theme-primary btn-solid btn-styled">Buscar</button>
+                    <button type="reset" class="theme-danger btn-solid btn-styled">Limpar</button>
+                    <a href="../index.html" class="btn btn-outline-secondary text-decoration-none">Voltar</a>
+                </div>
+            </form>
+        </main>
+        <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    </body>
+</html>

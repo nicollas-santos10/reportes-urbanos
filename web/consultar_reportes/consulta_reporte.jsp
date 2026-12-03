@@ -1,7 +1,7 @@
 <%-- 
     Document   : ReportesUrbanos
     Created on : 03 de Novembro. de 2026, 01:15:00
-    Author     : Juan, Fernando, Murilo Victorino e Nicollas Santos
+    Author     : Juan Fernando, Murilo Victorino e Nicollas Santos
 --%>
 
 <%@page import="java.util.ArrayList"%>
@@ -14,7 +14,7 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Resultado da Consulta de Reportes</title>
+        <title>Reportes Urbanos - Resultado da Consulta de Reportes</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
         <link href="../style.css" rel="stylesheet" type="text/css"/>
     </head>

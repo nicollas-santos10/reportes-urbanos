@@ -86,6 +86,47 @@ public class ReclamacaoDAO {
             return false;
         }
     }
+
+    public boolean alterar(Reclamacao p_reclamacao) throws ClassNotFoundException {
+        Connection conexao = null;
+
+        try {
+            conexao = ConectaBanco.conectar();
+            if (conexao == null) {
+                System.out.println("Erro - Conexão com o banco de dados não estabelecida.");
+                return false;
+            }
+
+            String sql = "UPDATE reclamacao SET categoria = ?, descricao = ?, local = ?, bairro = ?, data = ?, prioridade = ?, status = ?, usuario_cpf = ? WHERE id = ?";
+
+            PreparedStatement pstm = conexao.prepareStatement(sql);
+
+            pstm.setString(1, p_reclamacao.getCategoria());
+            pstm.setString(2, p_reclamacao.getDescricao());
+            pstm.setString(3, p_reclamacao.getLocal());
+            pstm.setString(4, p_reclamacao.getBairro());
+
+            if (p_reclamacao.getData() != null) {
+                pstm.setTimestamp(5, Timestamp.valueOf(p_reclamacao.getData()));
+            } else {
+                pstm.setTimestamp(5, new Timestamp(System.currentTimeMillis()));
+            }
+
+            pstm.setString(6, p_reclamacao.getPrioridade());
+            pstm.setString(7, p_reclamacao.getStatus());
+            pstm.setString(8, p_reclamacao.getUsuario_cpf());
+            pstm.setInt(9, p_reclamacao.getId());
+
+            int resp = pstm.executeUpdate();
+            pstm.close();
+            conexao.close();
+
+            return resp > 0;
+        } catch (SQLException ex) {
+            System.out.println("Erro - SQL: " + ex);
+            return false;
+        }
+    }
        
     private Reclamacao mapearReclamacao(ResultSet rs) throws SQLException {
         Reclamacao rec = new Reclamacao();

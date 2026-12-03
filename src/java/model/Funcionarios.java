@@ -6,7 +6,7 @@ package model;
 
 /**
  *
- * @author Murilo Victorino
+ * @author Juan Fernando, Murilo Victorino e Nicollas Santos
  */
 import java.time.LocalDate;
 import java.time.LocalDateTime;

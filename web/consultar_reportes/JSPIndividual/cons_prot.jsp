@@ -2,10 +2,11 @@
 <%@page import="modelDAO.ReclamacaoDAO"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
+
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Consulta de Reclamações - Protocolo</title>
+        <title>Reportes Urbanos - Alteração do Reporte</title>
     </head>
     <body>
         <h2>Controle de Reclamações - Consultar por Protocolo</h2>
