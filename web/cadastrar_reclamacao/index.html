@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html>
+    <head>
+        <title>Reportes Urbanos - Cadastro de Reclamação</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+        
+    </head>
+    <body>
+        <div class="p-8">
+            
+            <h2 class='headline fs-lg lh-sm mb-4'>Cadastro de Reporte</h2>
+            
+            <form method="post" action="cad_reporte.jsp" class="d-flex flex-column gap-8">
+                
+                <div class="form-field">
+                    <label for="inputDescricao" class="form-label">Descrição</label>
+                    <textarea class="form-control" id="inputDescricao" name="descricao" required></textarea>
+                </div>
+
+                <div>
+                    <label for="selectCategoria" class="form-label">Categoria</label>
+                    <select class="form-control form-control-lg" id="selectCategoria" name="categoria" required>
+                        <option value="" selected disabled>Selecione uma categoria</option>
+                        <option value="Iluminação Pública">Iluminação Pública</option>
+                        <option value="Buraco na Via">Buraco na Via</option>
+                        <option value="Vandalismo">Vandalismo</option>
+                        <option value="Lixo / Entulho">Lixo / Entulho</option>
+                        <option value="Sinalização">Sinalização</option>
+                        <option value="Alagamento / Drenagem">Alagamento / Drenagem</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="inputLocal" class="form-label">Local</label>
+                    <input class="form-control form-control-lg" type="text" name="local" id="inputLocal" required>
+                </div>
+
+                <div>
+                    <label for="selectBairro" class="form-label">Bairro (Poá - SP)</label>
+                    <select class="form-control form-control-lg" id="selectBairro" name="bairro" required>
+                        <option value="" selected disabled>Selecione um bairro</option>
+                        <option value="Água Vermelha">Água Vermelha</option>
+                        <option value="Calmon Viana">Calmon Viana</option>
+                        <option value="Centro">Centro</option>
+                        <option value="Cidade Kemel">Cidade Kemel</option>
+                        <option value="Jardim América">Jardim América</option>
+                        <option value="Jardim Débora">Jardim Débora</option>
+                        <option value="Jardim Estela">Jardim Estela</option>
+                        <option value="Jardim Medina">Jardim Medina</option>
+                        <option value="Jardim Nova Poá">Jardim Nova Poá</option>
+                        <option value="Jardim Obelisco">Jardim Obelisco</option>
+                        <option value="Jardim Perracini">Jardim Perracini</option>
+                        <option value="Jardim Santa Helena">Jardim Santa Helena</option>
+                        <option value="Jardim São José">Jardim São José</option>
+                        <option value="Jardim Violeta">Jardim Violeta</option>
+                        <option value="Vila Açoreana">Vila Açoreana</option>
+                        <option value="Vila Amélia">Vila Amélia</option>
+                        <option value="Vila Arquimedes">Vila Arquimedes</option>
+                        <option value="Vila Bandeirantes">Vila Bandeirantes</option>
+                        <option value="Vila Jaú">Vila Jaú</option>
+                        <option value="Vila Júlia">Vila Júlia</option>
+                        <option value="Vila Pereta">Vila Pereta</option>
+                        <option value="Vila Real">Vila Real</option>
+                        <option value="Vila Ruth">Vila Ruth</option>
+                        <option value="Vila Santa Maria">Vila Santa Maria</option>
+                        <option value="Vila Varela">Vila Varela</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="inputDataProblema" class="form-label">Data do problema</label>
+                    <input class="form-control form-control-lg" type="date" name="dataProblema" id="inputDataProblema" required>
+                </div>
+
+                <div>
+                    <label for="selectPrioridade" class="form-label">Prioridade</label>
+                    <select class="form-control form-control-lg" id="selectPrioridade" name="prioridade" required>
+                        <option value="" selected disabled>Selecione a prioridade</option>
+                        <option value="n1">Nível 1</option>
+                        <option value="n2">Nível 2</option>
+                        <option value="n3">Nível 3</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="selectStatus" class="form-label">Status</label>
+                    <select class="form-control form-control-lg" id="selectStatus" name="status" required>
+                        <option value="" selected disabled>Selecione uma opção</option>
+                        <option value="ATIVO">Ativo</option>
+                        <option value="INATIVO">Inativo</option>
+                        <option value="PENDENTE">Pendente</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="inputSolicitante" class="form-label">CPF do Solicitante (apenas números)</label>
+                    <input class="form-control form-control-lg" type="text" name="solicitante" id="inputSolicitante" maxlength="11" pattern="[0-9]{11}" placeholder="Informe o CPF (11 dígitos)" required>
+                </div> 
+                
+                <div> 
+                    <button type="submit" class="theme-primary btn-solid btn-styled w-10">
+                        Cadastrar
+                    </button>
+
+                    <button type="reset" class="theme-danger btn-solid btn-styled ms-4 w-10">
+                        Limpar
+                    </button>
+                </div>
+                
+            </form>
+        </div>
+    </body>
+</html>
